@@ -1,0 +1,52 @@
+{
+	"name": "@xl0/pi-lovely-markdown",
+	"version": "0.1.0",
+	"description": "Pi extension package for Markdown rendering customizations",
+	"keywords": [
+		"pi-package",
+		"markdown"
+	],
+	"type": "module",
+	"license": "MIT",
+	"author": {
+		"name": "Alexey Zaytsev",
+		"url": "https://github.com/xl0",
+		"email": "alexey.zaytsev@gmail.com"
+	},
+	"homepage": "https://github.com/xl0/pi-lovely-markdown#readme",
+	"bugs": {
+		"url": "https://github.com/xl0/pi-lovely-markdown/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/xl0/pi-lovely-markdown.git"
+	},
+	"packageManager": "bun@1.3.13",
+	"files": [
+		"extensions/",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"typecheck": "tsgo --noEmit",
+		"check": "bun run typecheck && bun run biome:check",
+		"release": "bun publish --access public",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"format:check": "biome format .",
+		"biome:check": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.14",
+		"@earendil-works/pi-coding-agent": "^0.82.1",
+		"@typescript/native-preview": "^7.0.0-dev.20260502.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"pi": {
+		"extensions": [
+			"./extensions"
+		]
+	}
+}
