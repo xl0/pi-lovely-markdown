@@ -5,9 +5,19 @@ const markdownConfigSchema = {
 		label: "Unicode math",
 		description: "Render supported TeX notation as readable Unicode."
 	}),
-	mermaidEnabled: field.boolean(false, {
+	mermaidEnabled: field.boolean(true, {
 		label: "Mermaid diagrams",
-		description: "Render Mermaid code blocks as terminal diagrams. Renderer not implemented yet."
+		description: "Render Mermaid code blocks as Unicode terminal diagrams."
+	}),
+	mermaidTheme: field.enum(["pi", "plain"], "pi", {
+		label: "Mermaid theme",
+		description: "Use semantic Pi theme colors or monochrome code styling.",
+		depth: 1,
+		visibleWhen: ({ get }) => get("mermaidEnabled") === true,
+		valueDescriptions: {
+			pi: "Color diagram elements using the active Pi theme",
+			plain: "Render every diagram element with normal code styling"
+		}
 	})
 } as const
 

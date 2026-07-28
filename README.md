@@ -3,9 +3,11 @@
 Display-only Markdown enhancements for [Pi](https://github.com/earendil-works/pi):
 
 - Best-effort TeX-to-Unicode rendering for `\(...\)`, `\[...\]`, `$...$`, and `$$...$$`
-- Terminal Mermaid diagrams (placeholder; renderer will live in a separate package)
+- Unicode terminal diagrams for fenced `mermaid` code blocks
 
 Unicode math leaves code, raw HTML, and link destinations unchanged. Unsupported TeX remains visible. Assistant thinking blocks are not transformed.
+
+Mermaid rendering is powered by [`grok-mermaid`](https://github.com/xl0/grok-mermaid). Unsupported diagram types fall back to framed source.
 
 Requires a Pi build with `registerMarkdownTransformer` support.
 
@@ -16,7 +18,8 @@ Run `/lovely-markdown` to edit user and workspace settings:
 | Setting | Default | Description |
 | --- | --- | --- |
 | `unicodeMathEnabled` | `true` | Render supported TeX notation as Unicode |
-| `mermaidEnabled` | `false` | Enable Mermaid rendering; currently an identity stub |
+| `mermaidEnabled` | `true` | Render Mermaid code blocks as Unicode terminal diagrams |
+| `mermaidTheme` | `"pi"` | Use semantic Pi colors, or `"plain"` for monochrome code styling |
 
 Config files:
 

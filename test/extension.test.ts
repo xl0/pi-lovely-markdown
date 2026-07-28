@@ -28,6 +28,9 @@ describe("Lovely Markdown extension", () => {
 
 		expect(transformer("Formula: $x^2$", { messageType: "assistant", isStreaming: false })).toBe("Formula: x²")
 		expect(transformer("Thinking: $x^2$", { messageType: "assistant-thinking", isStreaming: true })).toBe("Thinking: $x^2$")
+		const diagram = "```mermaid\nflowchart LR\n  A --> B\n```"
+		expect(transformer(diagram, { messageType: "assistant", isStreaming: true })).toBe(diagram)
+		expect(transformer(diagram, { messageType: "assistant", isStreaming: false })).toContain("───▶")
 		expect(commands).toEqual(["lovely-markdown"])
 	})
 })

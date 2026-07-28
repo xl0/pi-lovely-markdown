@@ -4,7 +4,10 @@
 	"description": "Pi extension package for Markdown rendering customizations",
 	"keywords": [
 		"pi-package",
-		"markdown"
+		"markdown",
+		"latex",
+		"mermaid",
+		"unicode"
 	],
 	"type": "module",
 	"license": "MIT",
@@ -38,7 +41,8 @@
 		"biome:check": "biome check ."
 	},
 	"dependencies": {
-		"@xl0/pi-lovely-config": "^0.1.2"
+		"@xl0/pi-lovely-config": "^0.1.2",
+		"grok-mermaid": "^0.1.0"
 	},
 	"bundledDependencies": [
 		"@xl0/pi-lovely-config"
