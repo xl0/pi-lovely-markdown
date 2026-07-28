@@ -29,20 +29,30 @@
 	],
 	"scripts": {
 		"typecheck": "tsgo --noEmit",
-		"check": "bun run typecheck && bun run biome:check",
+		"test": "bun test",
+		"check": "bun run typecheck && bun run test && bun run biome:check",
 		"release": "bun publish --access public",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
 		"biome:check": "biome check ."
 	},
+	"dependencies": {
+		"@xl0/pi-lovely-config": "^0.1.2"
+	},
+	"bundledDependencies": [
+		"@xl0/pi-lovely-config"
+	],
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.14",
 		"@earendil-works/pi-coding-agent": "^0.82.1",
-		"@typescript/native-preview": "^7.0.0-dev.20260502.1"
+		"@earendil-works/pi-tui": "^0.82.1",
+		"@typescript/native-preview": "^7.0.0-dev.20260502.1",
+		"bun-types": "^1.3.13"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-coding-agent": "*"
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
 	},
 	"pi": {
 		"extensions": [

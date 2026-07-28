@@ -13,9 +13,10 @@
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
+		"types": ["bun-types"],
 		"allowImportingTsExtensions": false,
 		"noEmit": true,
 		"skipLibCheck": true
 	},
-	"include": ["extensions"]
+	"include": ["extensions", "test"]
 }

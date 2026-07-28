@@ -1,0 +1,33 @@
+import { describe, expect, test } from "bun:test"
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent"
+import lovelyMarkdownExtension from "../extensions/lovely-markdown/index.js"
+
+type TransformContext = {
+	messageType: "user" | "assistant" | "assistant-thinking"
+	isStreaming: boolean
+}
+
+type Transformer = (markdown: string, context: TransformContext) => string
+
+describe("Lovely Markdown extension", () => {
+	test("registers its transformer and config command", () => {
+		let transformer: Transformer | undefined
+		const commands: string[] = []
+		const pi = {
+			registerMarkdownTransformer(value: Transformer) {
+				transformer = value
+			},
+			on() {},
+			registerCommand(name: string) {
+				commands.push(name)
+			}
+		} as unknown as ExtensionAPI
+
+		lovelyMarkdownExtension(pi)
+		if (!transformer) throw new Error("Transformer was not registered")
+
+		expect(transformer("Formula: $x^2$", { messageType: "assistant", isStreaming: false })).toBe("Formula: x²")
+		expect(transformer("Thinking: $x^2$", { messageType: "assistant-thinking", isStreaming: true })).toBe("Thinking: $x^2$")
+		expect(commands).toEqual(["lovely-markdown"])
+	})
+})
