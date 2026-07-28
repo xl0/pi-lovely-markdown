@@ -16,6 +16,14 @@ describe("Mermaid rendering", () => {
 		expect(rendered).toContain("After")
 	})
 
+	test("renders Mermaid code blocks before their closing fence arrives", () => {
+		const markdown = "Before\n\n```mermaid\nflowchart LR\n  A[Start] --> B[Done]"
+		const rendered = renderMermaid(markdown, { maxWidth: 100 })
+
+		expect(rendered).toContain("│ Start ├───▶│ Done │")
+		expect(rendered).not.toContain("```mermaid")
+	})
+
 	test("leaves other and blank code blocks unchanged", () => {
 		const markdown = "```ts\nconst diagram = true\n```\n\n```mermaid\n\n```"
 		expect(renderMermaid(markdown, { maxWidth: 100 })).toBe(markdown)

@@ -24,6 +24,7 @@ Run `/lovely-markdown` to edit user and workspace settings:
 | --- | --- | --- |
 | `unicodeMathEnabled` | `true` | Render supported TeX notation as Unicode |
 | `mermaidEnabled` | `true` | Render Mermaid code blocks as Unicode terminal diagrams |
+| `mermaidLiveRender` | `false` | Render valid Mermaid diagrams before their closing fence arrives |
 | `mermaidTheme` | `"pi"` | Use semantic Pi colors, or `"plain"` for monochrome code styling |
 
 Config files:

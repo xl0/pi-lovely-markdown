@@ -16,7 +16,7 @@ export default function lovelyMarkdownExtension(pi: ExtensionAPI) {
 
 		let rendered = markdown
 		if (configValue.unicodeMathEnabled) rendered = renderUnicodeMath(rendered)
-		if (configValue.mermaidEnabled && !isStreaming) {
+		if (configValue.mermaidEnabled && (!isStreaming || configValue.mermaidLiveRender)) {
 			const theme = configValue.mermaidTheme === "pi" ? getTheme?.() : undefined
 			rendered = renderMermaid(rendered, theme ? { maxWidth: availableWidth, theme } : { maxWidth: availableWidth })
 		}

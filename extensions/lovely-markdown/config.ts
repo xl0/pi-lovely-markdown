@@ -9,6 +9,12 @@ const markdownConfigSchema = {
 		label: "Mermaid diagrams",
 		description: "Render Mermaid code blocks as Unicode terminal diagrams."
 	}),
+	mermaidLiveRender: field.boolean(false, {
+		label: "Live Mermaid rendering",
+		description: "Render Mermaid diagrams while their code blocks are still streaming.",
+		depth: 1,
+		visibleWhen: ({ get }) => get("mermaidEnabled") === true
+	}),
 	mermaidTheme: field.enum(["pi", "plain"], "pi", {
 		label: "Mermaid theme",
 		description: "Use semantic Pi theme colors or monochrome code styling.",
