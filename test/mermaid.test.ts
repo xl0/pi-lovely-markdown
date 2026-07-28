@@ -21,11 +21,14 @@ describe("Mermaid rendering", () => {
 		expect(renderMermaid(markdown, { maxWidth: 100 })).toBe(markdown)
 	})
 
-	test("uses the library fallback for unsupported diagrams", () => {
-		const rendered = renderMermaid('```mermaid\npie\n  title Pets\n  "Dogs" : 4\n```', { maxWidth: 100 })
+	test("leaves unsupported diagrams as code blocks", () => {
+		const markdown = '```mermaid\npie\n  title Pets\n  "Dogs" : 4\n```'
+		expect(renderMermaid(markdown, { maxWidth: 100 })).toBe(markdown)
+	})
 
-		expect(rendered).toContain("mermaid: pie")
-		expect(rendered).toContain("title Pets")
+	test("leaves diagrams wider than the available space as code blocks", () => {
+		const markdown = "```mermaid\nflowchart LR\n  A[Start] --> B[Done]\n```"
+		expect(renderMermaid(markdown, { maxWidth: 10 })).toBe(markdown)
 	})
 
 	test("maps semantic spans through the Pi theme", () => {

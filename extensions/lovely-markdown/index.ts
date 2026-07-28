@@ -1,21 +1,24 @@
-import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent"
+import type { ExtensionAPI, ExtensionContext, MarkdownTransformContext, Theme } from "@earendil-works/pi-coding-agent"
 import { ScopedConfigEditor } from "@xl0/pi-lovely-config"
 import { type MarkdownConfig, markdownConfigSpec } from "./config.js"
 import { renderUnicodeMath } from "./math.js"
 import { renderMermaid } from "./mermaid.js"
 
+type WidthAwareMarkdownTransformContext = MarkdownTransformContext & { availableWidth: number }
+
 export default function lovelyMarkdownExtension(pi: ExtensionAPI) {
 	let configValue: MarkdownConfig = markdownConfigSpec.defaults
 	let getTheme: (() => Theme) | undefined
 
-	pi.registerMarkdownTransformer((markdown, { messageType, isStreaming }) => {
+	pi.registerMarkdownTransformer((markdown, context) => {
+		const { messageType, isStreaming, availableWidth } = context as WidthAwareMarkdownTransformContext
 		if (messageType === "assistant-thinking") return markdown
 
 		let rendered = markdown
 		if (configValue.unicodeMathEnabled) rendered = renderUnicodeMath(rendered)
 		if (configValue.mermaidEnabled && !isStreaming) {
 			const theme = configValue.mermaidTheme === "pi" ? getTheme?.() : undefined
-			rendered = renderMermaid(rendered, theme ? { theme } : {})
+			rendered = renderMermaid(rendered, theme ? { maxWidth: availableWidth, theme } : { maxWidth: availableWidth })
 		}
 		return rendered
 	})

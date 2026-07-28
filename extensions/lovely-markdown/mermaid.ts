@@ -40,8 +40,6 @@ function styleSpan(span: Span, theme: Theme): string {
 			return theme.fg("muted", span.text)
 		case "title":
 			return theme.fg("accent", theme.bold(span.text))
-		case "hint":
-			return theme.fg("dim", theme.italic(span.text))
 		case "none":
 			return span.text
 	}
@@ -58,12 +56,13 @@ export type MermaidRenderOptions = {
 
 /** Replace top-level Mermaid code blocks with Unicode terminal diagrams. */
 export function renderMermaid(markdown: string, options: MermaidRenderOptions = {}): string {
+	const maxWidth = options.maxWidth ?? terminalWidth()
 	return markdownParser
 		.lexer(markdown)
 		.map(token => {
 			if (!isMermaid(token)) return token.raw
-			const art = render(token.text, { maxWidth: options.maxWidth ?? terminalWidth() })
-			if (!art) return token.raw
+			const art = render(token.text)
+			if (!art || art.width > maxWidth) return token.raw
 			const lines = options.theme ? themedLines(art, options.theme) : art.plain
 			return diagramMarkdown(lines) + (token.raw.endsWith("\n") ? "\n" : "")
 		})
